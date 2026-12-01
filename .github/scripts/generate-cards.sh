@@ -48,12 +48,7 @@ fi
 # Alphabetical by display title.
 PLUGINS=(
   "poster|JPKribs/jellyfin-plugin-artworkgenerator|Artwork Generator|Custom Posters, Logos & Backdrops"
-  "custompages|JPKribs/jellyfin-plugin-custompages|Custom Pages|Permission Gated Custom Pages"
   "livechannels|JPKribs/jellyfin-plugin-livechannels|Live Channels|Live TV Channels from Libraries"
-  "ddns|JPKribs/jellyfin-plugin-remoteaccess|Remote Access|DDNS & Secure Remote Access"
-  "scripts|JPKribs/jellyfin-plugin-scripts|Scripts|Run Actions & Scripts on Events"
-  "sync|JPKribs/jellyfin-plugin-serversync|Server Sync|Sync Multiple Jellyfin Servers"
-  "usermgmt|JPKribs/jellyfin-plugin-usermanagement|User Management|Group Management & User Invites"
   "youtube|JPKribs/jellyfin-plugin-youtubeaudio|YouTube Audio|Extract YouTube Audio"
 )
 
@@ -165,6 +160,24 @@ for variant in "" "-mobile"; do
       -e "s|SWIFT_DELTA_COLOR|$(delta_color "$SWIFT_DIFF")|g" \
       -e "s|SWIFT_DELTA|$(format_delta "$SWIFT_DIFF")|g" \
       "$TEMPLATES/swiftfin-card$variant.svg" > "$OUT/swiftfin$variant.svg"
+done
+
+# ---------------------------------------------------------------------------
+# Siphonophore featured card (stars summed across the org's public repos)
+# ---------------------------------------------------------------------------
+
+echo "Fetching Siphonophore stars..." >&2
+SIPH_STARS=$(curl -s "${AUTH[@]}" "https://api.github.com/orgs/siphonophore-org/repos?type=public&per_page=100" | jq '[.[]?.stargazers_count] | add // 0' 2>/dev/null)
+if ! [[ "$SIPH_STARS" =~ ^[0-9]+$ ]]; then SIPH_STARS=0; fi
+SIPH_STARS=$(star_fallback "$SIPH_STARS" siph_stars)
+SIPH_DIFF=$((SIPH_STARS - $(hist_old siph_stars)))
+entry_set siph_stars "$SIPH_STARS"
+
+for variant in "" "-mobile"; do
+  sed -e "s|SIPH_STARS_FORMATTED|$(format_k "$SIPH_STARS")|g" \
+      -e "s|SIPH_DELTA_COLOR|$(delta_color "$SIPH_DIFF")|g" \
+      -e "s|SIPH_DELTA|$(format_delta "$SIPH_DIFF")|g" \
+      "$TEMPLATES/siphonophore-card$variant.svg" > "$OUT/siphonophore$variant.svg"
 done
 
 # ---------------------------------------------------------------------------
