@@ -47,7 +47,6 @@ fi
 # and must not contain "|". Plain "&" is fine, text is XML and sed escaped.
 # Alphabetical by display title.
 PLUGINS=(
-  "poster|JPKribs/jellyfin-plugin-artworkgenerator|Artwork Generator|Custom Posters, Logos & Backdrops"
   "livechannels|JPKribs/jellyfin-plugin-livechannels|Live Channels|Live TV Channels from Libraries"
   "youtube|JPKribs/jellyfin-plugin-youtubeaudio|YouTube Audio|Extract YouTube Audio"
 )
