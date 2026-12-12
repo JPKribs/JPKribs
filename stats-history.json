@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-12",
+    "swift_stars": 4332,
+    "siph_stars": 0,
+    "livechannels_stars": 7,
+    "youtube_stars": 5
+  },
+  {
     "date": "2026-12-11",
     "swift_stars": 4331,
     "siph_stars": 0,
@@ -37,13 +44,6 @@
   {
     "date": "2026-12-06",
     "swift_stars": 4322,
-    "siph_stars": 0,
-    "livechannels_stars": 7,
-    "youtube_stars": 5
-  },
-  {
-    "date": "2026-12-05",
-    "swift_stars": 4319,
     "siph_stars": 0,
     "livechannels_stars": 7,
     "youtube_stars": 5
